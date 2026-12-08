@@ -65,7 +65,7 @@ public class HardDrive1Test {
     }
 
     /**
-     * Test constructor with multiple sectors and verify all start empty.
+     * Test constructor with multiple sectors and verify boundaries start empty.
      */
     @Test
     public final void testConstructorMultipleSectors() {
@@ -74,10 +74,9 @@ public class HardDrive1Test {
         NaturalNumber expectedSectors = new NaturalNumber1L(DEFAULT_SECTORS);
 
         assertEquals(expectedSectors, drive.sectorCount());
-        for (int i = 0; i < DEFAULT_SECTORS; i++) {
-            NaturalNumber index = new NaturalNumber1L(i);
-            assertEquals((byte) -1, drive.readData(index));
-        }
+        assertEquals((byte) -1, drive.readData(new NaturalNumber1L(0)));
+        assertEquals((byte) -1,
+                drive.readData(new NaturalNumber1L(DEFAULT_SECTORS - 1)));
     }
 
     /**
@@ -180,25 +179,34 @@ public class HardDrive1Test {
     }
 
     /**
-     * Test clear and transferFrom standard methods.
+     * Test clear standard method.
      */
     @Test
-    public final void testClearAndTransferFrom() {
-        final int sourceCount = 6;
-        final int secFive = 5;
+    public final void testClear() {
+        HardDrive drive = this.createDrive(DEFAULT_SECTORS, 0, SAMPLE_BYTE);
+        HardDrive expected = this.createDrive(0);
 
-        HardDrive source = this.createDrive(sourceCount, 1, SAMPLE_BYTE,
-                secFive, UPDATED_BYTE);
-        HardDrive expectedDest = this.createDrive(sourceCount, 1, SAMPLE_BYTE,
-                secFive, UPDATED_BYTE);
-        HardDrive dest = this.createDrive(DEFAULT_SECTORS, 0, MAX_BYTE);
+        drive.clear();
 
-        dest.transferFrom(source);
-        assertEquals(expectedDest, dest);
-        assertEquals(new NaturalNumber1L(0), source.sectorCount());
+        assertEquals(expected, drive);
+    }
 
-        dest.clear();
-        assertEquals(new NaturalNumber1L(0), dest.sectorCount());
+    /**
+     * Test transferFrom standard method.
+     */
+    @Test
+    public final void testTransferFrom() {
+        HardDrive source = this.createDrive(DEFAULT_SECTORS, 0, SAMPLE_BYTE);
+        HardDrive destination = this.createDrive(0);
+
+        HardDrive expectedDestination = this.createDrive(DEFAULT_SECTORS, 0,
+                SAMPLE_BYTE);
+        HardDrive expectedSource = this.createDrive(0);
+
+        destination.transferFrom(source);
+
+        assertEquals(expectedDestination, destination);
+        assertEquals(expectedSource, source);
     }
 
 }

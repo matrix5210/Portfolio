@@ -7,8 +7,16 @@ import components.naturalnumber.NaturalNumber1L;
  * Simplified representation of a mechanical hard disk drive, with data
  * represented by a Map of NaturalNumber keys and Byte values.
  *
- * @convention
- * @correspondence
+ * @convention <pre>
+ *      $this.sectors is not null, $this.data is not null, and every key in
+ *      $this.data is a valid sector index less than $this.sectors with a
+ *      non-negative Byte value.
+ * </pre>
+ * @correspondence <pre>
+ *      $this.sectors represents the total sector count of this, and $this.data
+ *      maps each written sector index to its stored byte (any sector index not
+ *      in $this.data is considered empty).
+ * </pre>
  *
  * @author Petros Yohannes
  *
@@ -46,11 +54,7 @@ public class HardDrive1 extends HardDriveSecondary {
     }
 
     /**
-     * Private no-argument constructor for {@code newInstance}.
-     */
-
-    /**
-     * Kernel methods.
+     * Implementations of the kernel methods are below.
      */
 
     /**

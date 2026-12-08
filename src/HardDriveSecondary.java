@@ -72,7 +72,9 @@ public abstract class HardDriveSecondary implements HardDrive {
     @Override
     public boolean equals(Object obj) {
         boolean areEqual = false;
-        if (obj instanceof HardDrive) {
+        if (obj == this) {
+            areEqual = true;
+        } else if (obj != null && obj instanceof HardDrive) {
             HardDrive objHardDrive = (HardDrive) obj;
 
             if (objHardDrive.sectorCount().compareTo(this.sectorCount()) == 0) {
